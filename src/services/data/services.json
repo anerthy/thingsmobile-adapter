@@ -1,0 +1,142 @@
+{
+  "services": [
+    {
+      "id": "SRV-2024-0001234",
+      "provider": {
+        "code": "ESPH",
+        "companyCode": "02"
+      },
+      "serviceType": {
+        "code": "AGUA",
+        "description": "Servicio de Agua Potable"
+      },
+      "account": {
+        "number": "2025",
+        "holder": {
+          "name": "Carlos Rodríguez"
+        },
+        "referenceCodes": [
+          {
+            "type": "CNT",
+            "value": "2025"
+          },
+          {
+            "type": "METER",
+            "value": "MTR-789456"
+          }
+        ]
+      },
+      "pendingBills": [
+        {
+          "period": {
+            "code": "202501",
+            "description": "Enero 2025"
+          },
+          "amount": {
+            "value": 9850.75,
+            "currency": "188"
+          },
+          "dueDate": "2025-02-28",
+          "status": "PENDING",
+          "paymentMethod": {
+            "code": "01",
+            "description": "Contado"
+          }
+        }
+      ],
+      "summary": {
+        "totalPendingBills": 1,
+        "totalOverdueBills": 0,
+        "totalAmountDue": {
+          "value": 15250.75,
+          "currency": "188"
+        },
+        "totalLatePaymentFees": {
+          "value": 0.0,
+          "currency": "188"
+        },
+        "nextDueDate": "2025-02-28",
+        "serviceType": "AGUA"
+      }
+    },
+    {
+      "id": "87293508",
+      "provider": {
+        "code": "KOLBI",
+        "companyCode": "02"
+      },
+      "serviceType": {
+        "code": "TEL",
+        "description": "Servicio de Telefonía"
+      },
+      "account": {
+        "number": "87293508",
+        "holder": {
+          "name": "Andrés Mejías González"
+        },
+        "referenceCodes": [
+          {
+            "type": "TEL",
+            "value": "87293508"
+          },
+          {
+            "type": "DNI",
+            "value": "504460444"
+          }
+        ]
+      },
+      "pendingBills": [
+        {
+          "period": {
+            "code": "202510",
+            "description": "Octubre 2025"
+          },
+          "amount": {
+            "value": 16210.75,
+            "currency": "188"
+          },
+          "dueDate": "2025-10-28",
+          "status": "PENDING",
+          "paymentMethod": {
+            "code": "01",
+            "description": "Contado"
+          }
+        },
+        {
+          "period": {
+            "code": "202509",
+            "description": "Septiembre 2025"
+          },
+          "amount": {
+            "value": 15250.75,
+            "currency": "188"
+          },
+          "dueDate": "2025-09-28",
+          "status": "PENDING",
+          "paymentMethod": {
+            "code": "01",
+            "description": "Contado"
+          }
+        }
+      ],
+      "summary": {
+        "totalPendingBills": 2,
+        "totalOverdueBills": 0,
+        "totalAmountDue": {
+          "value": 30501.5,
+          "currency": "188"
+        },
+        "totalLatePaymentFees": {
+          "value": 0.0,
+          "currency": "188"
+        },
+        "nextDueDate": "2025-02-28",
+        "serviceType": "TEL"
+      }
+    }
+  ],
+  "metadata": {
+    "version": "1.0",
+    "generatedAt": "2025-10-09T00:00:00Z"
+  }
+}
