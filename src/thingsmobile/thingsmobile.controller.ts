@@ -1,6 +1,7 @@
 import { Controller, Get, Post, Body, Param } from '@nestjs/common';
 import { ThingsmobileService } from './thingsmobile.service';
 import { GetSimListLiteThingsmobileDto } from './dto/get-sim-list-lite-thingsmobile.dto';
+import { UpdateSimNameThingsmobileDto } from './dto/update-sim-name.thingsmobile.dto';
 
 @Controller('thingsmobile')
 export class ThingsmobileController {
@@ -13,6 +14,13 @@ export class ThingsmobileController {
     return this.thingsmobileService.getSimListLite(
       getSimListLiteThingsmobileDto,
     );
+  }
+
+  @Post('updateSimName')
+  updateSimName(
+    @Body() updateSimNameThingsmobileDto: UpdateSimNameThingsmobileDto,
+  ) {
+    return this.thingsmobileService.updateSimName(updateSimNameThingsmobileDto);
   }
 
   @Post('customPlanList')

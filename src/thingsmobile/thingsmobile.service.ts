@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { GetSimListLiteThingsmobileDto } from './dto/get-sim-list-lite-thingsmobile.dto';
+import { UpdateSimNameThingsmobileDto } from './dto/update-sim-name.thingsmobile.dto';
 
 @Injectable()
 export class ThingsmobileService {
@@ -63,6 +64,40 @@ export class ThingsmobileService {
 
       // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
       return { error: 'Error fetching custom plan list data', details: error };
+    }
+  }
+
+  async updateSimName(
+    updateSimNameThingsmobileDto: UpdateSimNameThingsmobileDto,
+  ) {
+    const { username, token, msisdn, name } = updateSimNameThingsmobileDto;
+
+    try {
+      const urlencoded = new URLSearchParams();
+      urlencoded.append('username', username);
+      urlencoded.append('token', token);
+      urlencoded.append('msisdn', msisdn);
+      urlencoded.append('name', name);
+
+      const response = await fetch(`${this.BASE_URL}/updateSimName`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: urlencoded,
+        redirect: 'follow',
+      });
+
+      const data = await response.text();
+
+      return data;
+    } catch (error) {
+      console.log(error);
+
+      return {
+        error: 'Error fetching updateSimName list data',
+        details: error,
+      };
     }
   }
 
