@@ -1,0 +1,76 @@
+import { Injectable } from '@nestjs/common';
+import { GetSimListLiteThingsmobileDto } from './dto/get-sim-list-lite-thingsmobile.dto';
+
+@Injectable()
+export class ThingsmobileService {
+  private readonly BASE_URL =
+    'https://api.thingsmobile.com/services/business-api';
+
+  async getSimListLite(
+    getSimListLiteThingsmobileDto: GetSimListLiteThingsmobileDto,
+  ) {
+    const { username, token } = getSimListLiteThingsmobileDto;
+
+    try {
+      const urlencoded = new URLSearchParams();
+      urlencoded.append('username', username);
+      urlencoded.append('token', token);
+
+      const response = await fetch(`${this.BASE_URL}/simListLite`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: urlencoded,
+        redirect: 'follow',
+      });
+
+      const data = await response.text();
+
+      return data;
+    } catch (error) {
+      console.log(error);
+
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+      return { error: 'Error fetching SIM list lite data', details: error };
+    }
+  }
+
+  async getCustomPlanList(
+    getSimListLiteThingsmobileDto: GetSimListLiteThingsmobileDto,
+  ) {
+    const { username, token } = getSimListLiteThingsmobileDto;
+
+    try {
+      const urlencoded = new URLSearchParams();
+      urlencoded.append('username', username);
+      urlencoded.append('token', token);
+
+      const response = await fetch(`${this.BASE_URL}/customPlanList`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: urlencoded,
+        redirect: 'follow',
+      });
+
+      const data = await response.text();
+
+      return data;
+    } catch (error) {
+      console.log(error);
+
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+      return { error: 'Error fetching custom plan list data', details: error };
+    }
+  }
+
+  findAll() {
+    return `This action returns all thingsmobile`;
+  }
+
+  findOne(id: number) {
+    return `This action returns a #${id} thingsmobile`;
+  }
+}

@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { ServicesModule } from './services/services.module';
+import { ThingsmobileModule } from './thingsmobile/thingsmobile.module';
 
 @Module({
-  imports: [ServicesModule],
+  imports: [ThingsmobileModule],
   controllers: [AppController],
   providers: [AppService],
 })
