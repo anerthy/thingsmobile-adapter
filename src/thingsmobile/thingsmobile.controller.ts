@@ -1,11 +1,17 @@
-import { Controller, Get, Post, Body, Param } from '@nestjs/common';
+import { Controller, Get, Post, Body } from '@nestjs/common';
 import { ThingsmobileService } from './thingsmobile.service';
 import { GetSimListLiteThingsmobileDto } from './dto/get-sim-list-lite-thingsmobile.dto';
 import { UpdateSimNameThingsmobileDto } from './dto/update-sim-name.thingsmobile.dto';
+import { ActivateSimThingsmobileDto } from './dto/activate-sim.thingsmobile.dto';
 
 @Controller('thingsmobile')
 export class ThingsmobileController {
   constructor(private readonly thingsmobileService: ThingsmobileService) {}
+
+  @Post('activateSim')
+  activateSim(@Body() activateSimThingsmobileDto: ActivateSimThingsmobileDto) {
+    return this.thingsmobileService.activateSim(activateSimThingsmobileDto);
+  }
 
   @Post('simListLite')
   getSimListLite(
@@ -33,12 +39,7 @@ export class ThingsmobileController {
   }
 
   @Get()
-  findAll() {
-    return this.thingsmobileService.findAll();
-  }
-
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.thingsmobileService.findOne(+id);
+  health() {
+    return this.thingsmobileService.health();
   }
 }
