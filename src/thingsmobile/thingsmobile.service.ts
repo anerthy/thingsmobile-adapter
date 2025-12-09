@@ -1,7 +1,20 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { Injectable } from '@nestjs/common';
-import { GetSimListLiteThingsmobileDto } from './dto/get-sim-list-lite-thingsmobile.dto';
-import { UpdateSimNameThingsmobileDto } from './dto/update-sim-name.thingsmobile.dto';
-import { ActivateSimThingsmobileDto } from './dto/activate-sim.thingsmobile.dto';
+import {
+  ActivateSimDto,
+  UpdateSimNameDto,
+  BlockSimDto,
+  ChangeSimPlanDto,
+  CreateCustomPlanDto,
+  SimListLiteDto,
+  DeactivateSimDto,
+  DisconnectSimDto,
+  RechargeSimDto,
+  SimStatusDto,
+  UnblockSimDto,
+  UpdateSimTagDto,
+} from './dto';
+import { ModifyCustomPlanDto } from './dto/modify-custom-plan.dto';
 // const fetch = require('node-fetch');
 // import fetch from 'node-fetch';
 @Injectable()
@@ -9,8 +22,12 @@ export class ThingsmobileService {
   private readonly BASE_URL =
     'https://api.thingsmobile.com/services/business-api';
 
-  async activateSim(activateSimThingsmobileDto: ActivateSimThingsmobileDto) {
-    const { username, token, msisdn, simBarcode } = activateSimThingsmobileDto;
+  health() {
+    return `Thingsmobile service is healthy`;
+  }
+
+  async activateSim(activateSimDto: ActivateSimDto) {
+    const { username, token, msisdn, simBarcode } = activateSimDto;
 
     try {
       const urlencoded = new URLSearchParams();
@@ -34,22 +51,20 @@ export class ThingsmobileService {
     } catch (error) {
       console.log(error);
 
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-      return { error: 'Error fetching SIM list lite data', details: error };
+      return { error: 'Error activating SIM', details: error };
     }
   }
 
-  async getSimListLite(
-    getSimListLiteThingsmobileDto: GetSimListLiteThingsmobileDto,
-  ) {
-    const { username, token } = getSimListLiteThingsmobileDto;
+  async blockSim(blockSimDto: BlockSimDto) {
+    const { username, token, msisdn } = blockSimDto;
 
     try {
       const urlencoded = new URLSearchParams();
       urlencoded.append('username', username);
       urlencoded.append('token', token);
+      urlencoded.append('msisdn', msisdn);
 
-      const response = await fetch(`${this.BASE_URL}/simListLite`, {
+      const response = await fetch(`${this.BASE_URL}/blockSim`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded',
@@ -64,15 +79,88 @@ export class ThingsmobileService {
     } catch (error) {
       console.log(error);
 
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-      return { error: 'Error fetching SIM list lite data', details: error };
+      return { error: 'Error blocking SIM', details: error };
     }
   }
 
-  async getCustomPlanList(
-    getSimListLiteThingsmobileDto: GetSimListLiteThingsmobileDto,
-  ) {
-    const { username, token } = getSimListLiteThingsmobileDto;
+  async changeSimPlan(changeSimPlanDto: ChangeSimPlanDto) {
+    const { username, token, msisdn, customPlanId } = changeSimPlanDto;
+
+    try {
+      const urlencoded = new URLSearchParams();
+      urlencoded.append('username', username);
+      urlencoded.append('token', token);
+      urlencoded.append('msisdn', msisdn);
+      urlencoded.append('customPlanId', customPlanId);
+
+      const response = await fetch(`${this.BASE_URL}/changeSimPlan`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: urlencoded,
+        redirect: 'follow',
+      });
+
+      const data = await response.text();
+
+      return data;
+    } catch (error) {
+      console.log(error);
+
+      return { error: 'Error changing SIM plan', details: error };
+    }
+  }
+
+  async createCustomPlan(createCustomPlanDto: CreateCustomPlanDto) {
+    const {
+      username,
+      token,
+      name,
+      simAutorechargeEnabled,
+      simAutorechargeCreditThreshold,
+      simAutorechargeAmount,
+    } = createCustomPlanDto;
+
+    try {
+      const urlencoded = new URLSearchParams();
+      urlencoded.append('username', username);
+      urlencoded.append('token', token);
+      urlencoded.append('name', name);
+      urlencoded.append(
+        'simAutorechargeEnabled',
+        simAutorechargeEnabled.toString(),
+      );
+      urlencoded.append(
+        'simAutorechargeCreditThreshold',
+        simAutorechargeCreditThreshold.toString(),
+      );
+      urlencoded.append(
+        'simAutorechargeAmount',
+        simAutorechargeAmount.toString(),
+      );
+
+      const response = await fetch(`${this.BASE_URL}/createCustomPlan`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: urlencoded,
+        redirect: 'follow',
+      });
+
+      const data = await response.text();
+
+      return data;
+    } catch (error) {
+      console.log(error);
+
+      return { error: 'Error creating custom plan', details: error };
+    }
+  }
+
+  async customPlanList(simListLiteDto: SimListLiteDto) {
+    const { username, token } = simListLiteDto;
 
     try {
       const urlencoded = new URLSearchParams();
@@ -94,15 +182,229 @@ export class ThingsmobileService {
     } catch (error) {
       console.log(error);
 
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
       return { error: 'Error fetching custom plan list data', details: error };
     }
   }
 
-  async updateSimName(
-    updateSimNameThingsmobileDto: UpdateSimNameThingsmobileDto,
-  ) {
-    const { username, token, msisdn, name } = updateSimNameThingsmobileDto;
+  async deactivateSim(deactivateSimDto: DeactivateSimDto) {
+    const { username, token, msisdn } = deactivateSimDto;
+
+    try {
+      const urlencoded = new URLSearchParams();
+      urlencoded.append('username', username);
+      urlencoded.append('token', token);
+      urlencoded.append('msisdn', msisdn);
+
+      const response = await fetch(`${this.BASE_URL}/deactivateSim`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: urlencoded,
+        redirect: 'follow',
+      });
+
+      const data = await response.text();
+
+      return data;
+    } catch (error) {
+      console.log(error);
+
+      return { error: 'Error deactivating SIM', details: error };
+    }
+  }
+
+  async disconnectSim(disconnectSimDto: DisconnectSimDto) {
+    const { username, token, msisdn } = disconnectSimDto;
+
+    try {
+      const urlencoded = new URLSearchParams();
+      urlencoded.append('username', username);
+      urlencoded.append('token', token);
+      urlencoded.append('msisdn', msisdn);
+
+      const response = await fetch(`${this.BASE_URL}/deactivateSim`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: urlencoded,
+        redirect: 'follow',
+      });
+
+      const data = await response.text();
+
+      return data;
+    } catch (error) {
+      console.log(error);
+
+      return { error: 'Error disconnecting SIM', details: error };
+    }
+  }
+
+  async modifyCustomPlan(modifyCustomPlanDto: ModifyCustomPlanDto) {
+    const {
+      username,
+      token,
+      id,
+      name,
+      simAutorechargeEnabled,
+      simAutorechargeCreditThreshold,
+      simAutorechargeAmount,
+    } = modifyCustomPlanDto;
+
+    try {
+      const urlencoded = new URLSearchParams();
+      urlencoded.append('username', username);
+      urlencoded.append('token', token);
+      urlencoded.append('id', id);
+      urlencoded.append('name', name);
+      urlencoded.append(
+        'simAutorechargeEnabled',
+        simAutorechargeEnabled.toString(),
+      );
+      urlencoded.append(
+        'simAutorechargeCreditThreshold',
+        simAutorechargeCreditThreshold.toString(),
+      );
+      urlencoded.append(
+        'simAutorechargeAmount',
+        simAutorechargeAmount.toString(),
+      );
+
+      const response = await fetch(`${this.BASE_URL}/modifyCustomPlan`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: urlencoded,
+        redirect: 'follow',
+      });
+
+      const data = await response.text();
+
+      return data;
+    } catch (error) {
+      console.log(error);
+
+      return { error: 'Error disconnecting SIM', details: error };
+    }
+  }
+
+  async rechargeSim(rechargeSimDto: RechargeSimDto) {
+    const { username, token, msisdn, amount } = rechargeSimDto;
+
+    try {
+      const urlencoded = new URLSearchParams();
+      urlencoded.append('username', username);
+      urlencoded.append('token', token);
+      urlencoded.append('msisdn', msisdn);
+      urlencoded.append('amount', amount.toString());
+
+      const response = await fetch(`${this.BASE_URL}/rechargeSim`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: urlencoded,
+        redirect: 'follow',
+      });
+
+      const data = await response.text();
+
+      return data;
+    } catch (error) {
+      console.log(error);
+
+      return { error: 'Error recharging SIM', details: error };
+    }
+  }
+
+  async simListLite(simListLiteDto: SimListLiteDto) {
+    const { username, token } = simListLiteDto;
+
+    try {
+      const urlencoded = new URLSearchParams();
+      urlencoded.append('username', username);
+      urlencoded.append('token', token);
+
+      const response = await fetch(`${this.BASE_URL}/simListLite`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: urlencoded,
+        redirect: 'follow',
+      });
+
+      const data = await response.text();
+
+      return data;
+    } catch (error) {
+      console.log(error);
+
+      return { error: 'Error fetching SIM list lite data', details: error };
+    }
+  }
+
+  async simStatus(simStatusDto: SimStatusDto) {
+    const { username, token, msisdn } = simStatusDto;
+
+    try {
+      const urlencoded = new URLSearchParams();
+      urlencoded.append('username', username);
+      urlencoded.append('token', token);
+      urlencoded.append('msisdn', msisdn);
+
+      const response = await fetch(`${this.BASE_URL}/simStatus`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: urlencoded,
+        redirect: 'follow',
+      });
+
+      const data = await response.text();
+
+      return data;
+    } catch (error) {
+      console.log(error);
+
+      return { error: 'Error fetching SIM status data', details: error };
+    }
+  }
+
+  async unblockSim(unblockSimDto: UnblockSimDto) {
+    const { username, token, msisdn } = unblockSimDto;
+
+    try {
+      const urlencoded = new URLSearchParams();
+      urlencoded.append('username', username);
+      urlencoded.append('token', token);
+      urlencoded.append('msisdn', msisdn);
+
+      const response = await fetch(`${this.BASE_URL}/unblockSim`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: urlencoded,
+        redirect: 'follow',
+      });
+
+      const data = await response.text();
+
+      return data;
+    } catch (error) {
+      console.log(error);
+
+      return { error: 'Error unblocking SIM', details: error };
+    }
+  }
+
+  async updateSimName(updateSimNameDto: UpdateSimNameDto) {
+    const { username, token, msisdn, name } = updateSimNameDto;
 
     try {
       const urlencoded = new URLSearchParams();
@@ -127,13 +429,41 @@ export class ThingsmobileService {
       console.log(error);
 
       return {
-        error: 'Error fetching updateSimName list data',
+        error: 'Error updating SIM name',
         details: error,
       };
     }
   }
 
-  health() {
-    return `thingsmobile service is healthy`;
+  async updateSimTag(updateSimTagDto: UpdateSimTagDto) {
+    const { username, token, msisdn, tag } = updateSimTagDto;
+
+    try {
+      const urlencoded = new URLSearchParams();
+      urlencoded.append('username', username);
+      urlencoded.append('token', token);
+      urlencoded.append('msisdn', msisdn);
+      urlencoded.append('tag', tag);
+
+      const response = await fetch(`${this.BASE_URL}/updateSimTag`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: urlencoded,
+        redirect: 'follow',
+      });
+
+      const data = await response.text();
+
+      return data;
+    } catch (error) {
+      console.log(error);
+
+      return {
+        error: 'Error updating SIM tag',
+        details: error,
+      };
+    }
   }
 }
