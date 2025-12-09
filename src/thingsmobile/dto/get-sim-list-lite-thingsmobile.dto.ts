@@ -1,4 +1,3 @@
-export class GetSimListLiteThingsmobileDto {
-  username: string;
-  token: string;
-}
+import { CredentialsThingsmobileDto } from './credentials-thingsmobile.dto';
+
+export class GetSimListLiteThingsmobileDto extends CredentialsThingsmobileDto {}
