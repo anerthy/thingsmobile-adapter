@@ -1,7 +1,7 @@
 import { CredentialsThingsmobileDto } from './credentials-thingsmobile.dto';
 import { IsString } from 'class-validator';
 
-export class UpdateSimNameThingsmobileDto extends CredentialsThingsmobileDto {
+export class UpdateSimNameDto extends CredentialsThingsmobileDto {
   @IsString()
   msisdn: string;
   @IsString()
