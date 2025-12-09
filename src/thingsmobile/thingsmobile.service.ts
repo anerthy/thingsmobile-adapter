@@ -16,7 +16,7 @@ import {
 } from './dto';
 import { ModifyCustomPlanDto } from './dto/modify-custom-plan.dto';
 // const fetch = require('node-fetch');
-// import fetch from 'node-fetch';
+import fetch from 'node-fetch';
 @Injectable()
 export class ThingsmobileService {
   private readonly BASE_URL =
