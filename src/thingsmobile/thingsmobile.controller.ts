@@ -1,45 +1,97 @@
 import { Controller, Get, Post, Body } from '@nestjs/common';
 import { ThingsmobileService } from './thingsmobile.service';
-import { GetSimListLiteThingsmobileDto } from './dto/get-sim-list-lite-thingsmobile.dto';
-import { UpdateSimNameThingsmobileDto } from './dto/update-sim-name.thingsmobile.dto';
-import { ActivateSimThingsmobileDto } from './dto/activate-sim.thingsmobile.dto';
+import {
+  ActivateSimDto,
+  BlockSimDto,
+  ChangeSimPlanDto,
+  CreateCustomPlanDto,
+  DeactivateSimDto,
+  DisconnectSimDto,
+  ModifyCustomPlanDto,
+  RechargeSimDto,
+  SimListLiteDto,
+  SimStatusDto,
+  UnblockSimDto,
+  UpdateSimNameDto,
+  UpdateSimTagDto,
+} from './dto';
 
 @Controller('thingsmobile')
 export class ThingsmobileController {
   constructor(private readonly thingsmobileService: ThingsmobileService) {}
 
-  @Post('activateSim')
-  activateSim(@Body() activateSimThingsmobileDto: ActivateSimThingsmobileDto) {
-    return this.thingsmobileService.activateSim(activateSimThingsmobileDto);
-  }
-
-  @Post('simListLite')
-  getSimListLite(
-    @Body() getSimListLiteThingsmobileDto: GetSimListLiteThingsmobileDto,
-  ) {
-    return this.thingsmobileService.getSimListLite(
-      getSimListLiteThingsmobileDto,
-    );
-  }
-
-  @Post('updateSimName')
-  updateSimName(
-    @Body() updateSimNameThingsmobileDto: UpdateSimNameThingsmobileDto,
-  ) {
-    return this.thingsmobileService.updateSimName(updateSimNameThingsmobileDto);
-  }
-
-  @Post('customPlanList')
-  getCustomPlanList(
-    @Body() getSimListLiteThingsmobileDto: GetSimListLiteThingsmobileDto,
-  ) {
-    return this.thingsmobileService.getCustomPlanList(
-      getSimListLiteThingsmobileDto,
-    );
-  }
-
   @Get()
   health() {
     return this.thingsmobileService.health();
+  }
+
+  @Post('activateSim')
+  activateSim(@Body() activateSimDto: ActivateSimDto) {
+    return this.thingsmobileService.activateSim(activateSimDto);
+  }
+
+  @Post('blockSim')
+  blockSim(@Body() blockSimDto: BlockSimDto) {
+    return this.thingsmobileService.blockSim(blockSimDto);
+  }
+
+  @Post('changeSimPlan')
+  changeSimPlan(@Body() changeSimPlanDto: ChangeSimPlanDto) {
+    return this.thingsmobileService.changeSimPlan(changeSimPlanDto);
+  }
+
+  @Post('createCustomPlan')
+  createCustomPlan(@Body() createCustomPlanDto: CreateCustomPlanDto) {
+    return this.thingsmobileService.createCustomPlan(createCustomPlanDto);
+  }
+
+  @Post('customPlanList')
+  customPlanList(@Body() SimListLiteDto: SimListLiteDto) {
+    return this.thingsmobileService.customPlanList(SimListLiteDto);
+  }
+
+  @Post('deactivateSim')
+  deactivateSim(@Body() deactivateSimDto: DeactivateSimDto) {
+    return this.thingsmobileService.deactivateSim(deactivateSimDto);
+  }
+
+  @Post('disconnectSim')
+  disconnectSim(@Body() disconnectSimDto: DisconnectSimDto) {
+    return this.thingsmobileService.disconnectSim(disconnectSimDto);
+  }
+
+  @Post('modifyCustomPlan')
+  modifyCustomPlan(@Body() modifyCustomPlanDto: ModifyCustomPlanDto) {
+    return this.thingsmobileService.modifyCustomPlan(modifyCustomPlanDto);
+  }
+
+  @Post('rechargeSim')
+  rechargeSim(@Body() rechargeSimDto: RechargeSimDto) {
+    return this.thingsmobileService.rechargeSim(rechargeSimDto);
+  }
+
+  @Post('simListLite')
+  simListLite(@Body() simListLiteDto: SimListLiteDto) {
+    return this.thingsmobileService.simListLite(simListLiteDto);
+  }
+
+  @Post('simStatus')
+  simStatus(@Body() simStatusDto: SimStatusDto) {
+    return this.thingsmobileService.simStatus(simStatusDto);
+  }
+
+  @Post('unblockSim')
+  unblockSim(@Body() unblockSimDto: UnblockSimDto) {
+    return this.thingsmobileService.unblockSim(unblockSimDto);
+  }
+
+  @Post('updateSimName')
+  updateSimName(@Body() updateSimNameDto: UpdateSimNameDto) {
+    return this.thingsmobileService.updateSimName(updateSimNameDto);
+  }
+
+  @Post('updateSimTag')
+  updateSimTag(@Body() updateSimTagDto: UpdateSimTagDto) {
+    return this.thingsmobileService.updateSimTag(updateSimTagDto);
   }
 }
