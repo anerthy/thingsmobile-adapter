@@ -13,9 +13,9 @@ import {
   SimStatusDto,
   UnblockSimDto,
   UpdateSimTagDto,
+  CustomPlanListDto,
 } from './dto';
 import { ModifyCustomPlanDto } from './dto/modify-custom-plan.dto';
-// const fetch = require('node-fetch');
 import fetch from 'node-fetch';
 @Injectable()
 export class ThingsmobileService {
@@ -159,8 +159,8 @@ export class ThingsmobileService {
     }
   }
 
-  async customPlanList(simListLiteDto: SimListLiteDto) {
-    const { username, token } = simListLiteDto;
+  async customPlanList(customPlanListDto: CustomPlanListDto) {
+    const { username, token } = customPlanListDto;
 
     try {
       const urlencoded = new URLSearchParams();
@@ -321,12 +321,26 @@ export class ThingsmobileService {
   }
 
   async simListLite(simListLiteDto: SimListLiteDto) {
-    const { username, token } = simListLiteDto;
+    const {
+      username,
+      token,
+      name,
+      tag,
+      status,
+      page = '1',
+      pageSize = '500',
+    } = simListLiteDto;
 
     try {
       const urlencoded = new URLSearchParams();
       urlencoded.append('username', username);
       urlencoded.append('token', token);
+
+      if (name) urlencoded.append('name', name);
+      if (tag) urlencoded.append('tag', tag);
+      if (status) urlencoded.append('status', status);
+      if (page) urlencoded.append('page', page);
+      if (pageSize) urlencoded.append('pageSize', pageSize);
 
       const response = await fetch(`${this.BASE_URL}/simListLite`, {
         method: 'POST',
@@ -348,13 +362,15 @@ export class ThingsmobileService {
   }
 
   async simStatus(simStatusDto: SimStatusDto) {
-    const { username, token, msisdn } = simStatusDto;
+    const { username, token, msisdn, page, pageSize } = simStatusDto;
 
     try {
       const urlencoded = new URLSearchParams();
       urlencoded.append('username', username);
       urlencoded.append('token', token);
       urlencoded.append('msisdn', msisdn);
+      if (page) urlencoded.append('page', page);
+      if (pageSize) urlencoded.append('pageSize', pageSize);
 
       const response = await fetch(`${this.BASE_URL}/simStatus`, {
         method: 'POST',
