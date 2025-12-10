@@ -5,6 +5,7 @@ import {
   BlockSimDto,
   ChangeSimPlanDto,
   CreateCustomPlanDto,
+  CustomPlanListDto,
   DeactivateSimDto,
   DisconnectSimDto,
   ModifyCustomPlanDto,
@@ -46,8 +47,8 @@ export class ThingsmobileController {
   }
 
   @Post('customPlanList')
-  customPlanList(@Body() SimListLiteDto: SimListLiteDto) {
-    return this.thingsmobileService.customPlanList(SimListLiteDto);
+  customPlanList(@Body() customPlanListDto: CustomPlanListDto) {
+    return this.thingsmobileService.customPlanList(customPlanListDto);
   }
 
   @Post('deactivateSim')
