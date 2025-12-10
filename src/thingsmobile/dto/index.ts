@@ -12,3 +12,4 @@ export { RechargeSimDto } from './recharge-sim.dto';
 export { SimStatusDto } from './sim-status.dto';
 export { UnblockSimDto } from './unblock-sim.dto';
 export { UpdateSimTagDto } from './update-sim-tag.dto';
+export { CustomPlanListDto } from './custom-plan-list.dto';
